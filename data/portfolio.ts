@@ -1,6 +1,6 @@
 // Semua isi web diedit di file ini. Field kosong ("") otomatis disembunyikan.
 export const profile = {
-  name: "Will",
+  name: "William",
   role: "Frontend Developer",
   intro: "I build responsive web and mobile interfaces, and I keep improving with every project.",
   about: [
