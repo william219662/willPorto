@@ -1,5 +1,6 @@
 import Atmosphere from "@/components/Atmosphere";
 import Navbar from "@/components/Navbar";
+import Reveal from "@/components/Reveal";
 import Certificates from "@/components/Certificates";
 import Projects from "@/components/Projects";
 import {
@@ -49,6 +50,7 @@ export default function Home() {
       />
       <Atmosphere />
       <Navbar name={profile.name} />
+      <Reveal />
 
       <main>
         <section id="home" className="wrap hero">
