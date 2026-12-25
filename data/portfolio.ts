@@ -4,13 +4,13 @@ export const profile = {
   role: "Frontend Developer",
   intro: "I build responsive web and mobile interfaces, and I keep improving with every project.",
   about: [
-    "I'm a developer who enjoys turning ideas into clean, easy-to-use interfaces.",
-    "I work with React and Tailwind CSS on the web, Laravel on the backend, and Flutter for mobile.",
+    "I'm an Informatics Engineering student at Universitas Esa Unggul with a growing interest in technology and digital product development.",
+    "I believe that good digital experiences go beyond how things look. They should be meaningful, intuitive, and genuinely useful. I'm continuously learning, exploring new ideas, and working towards becoming a developer who can turn concepts into thoughtful digital experiences.",
   ],
-  email: "william219662@gmail.com", // ganti dengan email aslimu
+  email: "william219662@gmail.com",
   github: "https://github.com/william219662",
-  linkedin: "https://www.linkedin.com/in/william-will-13028543a", // ganti dengan link LinkedIn aslimu
-  cvUrl: "/William CV.pdf", // taruh file cv.pdf di folder public/
+  linkedin: "https://www.linkedin.com/in/william-will-13028543a",
+  cvUrl: "/William CV.pdf", // file ditaruh di folder public/
   photo: "/profil.jpeg",
 };
 
@@ -62,5 +62,13 @@ export const certificates = [
     badge: "CU",
     image: "/certs/Panitia_William.png",
     url: "/certs/Panitia_William.png",
+  },
+];
+
+export const education = [
+  {
+    school: "Universitas Esa Unggul",
+    major: "Informatics Engineering",
+    period: "2024 - Present",
   },
 ];

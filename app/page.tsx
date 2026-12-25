@@ -2,6 +2,7 @@ import Atmosphere from "@/components/Atmosphere";
 import Navbar from "@/components/Navbar";
 import {
   certificates,
+  education,
   experiences,
   profile,
   projects,
@@ -58,7 +59,7 @@ export default function Home() {
             <p className="muted">{profile.intro}</p>
             <div className="row">
               <a href="#projects" className="btn solid">
-                View selected work
+                View works
               </a>
               <a href="#contact" className="btn">
                 Get in touch
@@ -66,29 +67,43 @@ export default function Home() {
             </div>
           </div>
           {profile.photo && (
-            <div className="portrait">
-              <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
+            <div className="portrait-wrap">
+              <div className="portrait">
+                <img src={profile.photo} alt={`Portrait of ${profile.name}`} />
+              </div>
+              <div className="portrait-cap">
+                <strong>{profile.name}</strong>
+                {profile.role}
+              </div>
             </div>
           )}
         </section>
 
         <section id="about" className="wrap">
           <h2>About</h2>
-          {profile.about.map((t) => (
-            <p key={t} className="statement">
-              {t}
-            </p>
-          ))}
-          {profile.cvUrl && (
-            <a
-              href={profile.cvUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn"
-            >
-              View CV
-            </a>
-          )}
+          <div className="about-grid">
+            <div className="about-text">
+              {profile.about.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+              {profile.cvUrl && (
+                <a href={profile.cvUrl} target="_blank" rel="noopener noreferrer" className="btn">
+                  View CV
+                </a>
+              )}
+            </div>
+
+            <aside className="edu">
+              <p className="edu-label">Education</p>
+              {education.map((e) => (
+                <div key={e.school}>
+                  <h3>{e.school}</h3>
+                  <p>{e.major}</p>
+                  <p className="muted">{e.period}</p>
+                </div>
+              ))}
+            </aside>
+          </div>
         </section>
 
         <section id="skills" className="wrap">
@@ -239,12 +254,12 @@ export default function Home() {
           <div className="contact-glow" aria-hidden="true" />
           <div className="wrap">
             <span className="eyebrow">Contact</span>
-            <h2 className="big">
-              Let&apos;s make
-              <br />
-              <span className="thin">something</span>{" "}
-              <span className="glow-text">great.</span>
-            </h2>
+           <h2 className="big">
+  Reach out
+  <br />
+  if <span className="thin">it</span>{" "}
+  <span className="glow-text">clicks.</span>
+</h2>
             <div className="contact-row">
               <a className="mail" href={`mailto:${email}`}>
                 {email}
