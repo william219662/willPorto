@@ -1,6 +1,5 @@
 export default function initEffects() {
 
-/* Set to a portrait image URL to replace the placeholder. */
 const PORTRAIT_SRC = "/profil.jpeg";
 
 (() => {

@@ -1,16 +1,17 @@
 // Semua isi web diedit di file ini. Field kosong ("") otomatis disembunyikan.
 export const profile = {
   name: "William",
-  role: "Frontend Developer",
-  intro: "I build responsive web and mobile interfaces, and I keep improving with every project.",
+  role: "Fullstack Web Developer",
+  intro: "IT Student who builds responsive web and mobile apps, and keep improving with every project.",
   about: [
     "I'm an Informatics Engineering student at Universitas Esa Unggul with a growing interest in technology and digital product development.",
     "I believe that good digital experiences go beyond how things look. They should be meaningful, intuitive, and genuinely useful. I'm continuously learning, exploring new ideas, and working towards becoming a developer who can turn concepts into thoughtful digital experiences.",
   ],
-  email: "william219662@gmail.com",
+    email: "william219662@gmail.com",
   github: "https://github.com/william219662",
   linkedin: "https://www.linkedin.com/in/william-will-13028543a",
-  cvUrl: "/William CV.pdf", // file ditaruh di folder public/
+  instagram: "https://www.instagram.com/will_1_am_/",
+  cvUrl: "/William CV.pdf",
   photo: "/profil.jpeg",
 };
 
@@ -30,7 +31,8 @@ export const projects = [
     description: "Lost and found web application.",
     stack: [] as string[],
     demo: "",
-    repo: "",
+    repo: "https://github.com/aliakbaridrus/FOUNDIT", // isi link repo GitHub FoundIt
+    image: "FoundIt.png", // contoh: "/projects/foundit.png"
   },
 ];
 

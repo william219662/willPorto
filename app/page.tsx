@@ -1,11 +1,11 @@
 import Atmosphere from "@/components/Atmosphere";
 import Navbar from "@/components/Navbar";
 import Certificates from "@/components/Certificates";
+import Projects from "@/components/Projects";
 import {
   education,
   experiences,
   profile,
-  projects,
   skills,
 } from "@/data/portfolio";
 
@@ -137,31 +137,7 @@ export default function Home() {
 
         <section id="projects" className="wrap">
           <h2>Projects</h2>
-          <div className="cards">
-            {projects.map((p) => (
-              <article key={p.name} className="card">
-                <div className="preview">
-                  <span>● ● ●</span>
-                  <strong>{p.name}</strong>
-                </div>
-                <h3>{p.name}</h3>
-                <p className="muted">{p.description}</p>
-                {p.stack.length > 0 && <p>{p.stack.join(", ")}</p>}
-                <div className="row">
-                  {p.demo && (
-                    <a href={p.demo} className="btn">
-                      Live demo
-                    </a>
-                  )}
-                  {p.repo && (
-                    <a href={p.repo} className="btn">
-                      Source code
-                    </a>
-                  )}
-                </div>
-              </article>
-            ))}
-          </div>
+          <Projects />
         </section>
 
         <section id="experience" className="wrap">
@@ -198,10 +174,20 @@ export default function Home() {
   <span className="glow-text">clicks.</span>
 </h2>
             <div className="contact-row">
-              <a className="mail" href={`mailto:${email}`}>
-                {email}
-              </a>
+              <a
+  className="mail"
+  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
+  target="_blank"
+  rel="noopener noreferrer"
+>
+  {email}
+</a>
               <div className="socials">
+                {profile.instagram && (
+                  <a href={profile.instagram} target="_blank" rel="noopener noreferrer">
+                    Instagram
+                  </a>
+                )}
                 <a
                   href={profile.linkedin || "#contact"}
                   target={profile.linkedin ? "_blank" : undefined}

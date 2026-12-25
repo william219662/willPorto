@@ -505,3 +505,24 @@ footer a:hover {
 .cert-modal::backdrop { background: rgba(3,5,11,.75); backdrop-filter: blur(6px); }
 .cert-modal > .btn { padding: 8px 18px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
 .cert-modal h3 { font-size: 28px; margin: 24px 0; }
+
+/* Project: kotak lebih kecil + overlay */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 340px)); gap: 20px; }
+.project-card { display: flex; flex-direction: column; padding: 18px; }
+.project-card .preview { margin-bottom: 16px; overflow: hidden; }
+.project-card .preview img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.project-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: auto; padding-top: 16px; }
+.project-card .btn { padding: 9px 16px; font-size: 13px; }
+.project-links .btn { display: inline-flex; align-items: center; gap: 8px; }
+.project-links i { font-size: 16px; }
+
+/* Transisi popup sertifikat */
+.cert-modal { opacity: 0; transform: translateY(24px) scale(.96); transition: opacity .35s, transform .35s cubic-bezier(.2,.7,.2,1), overlay .35s allow-discrete, display .35s allow-discrete; }
+.cert-modal[open] { opacity: 1; transform: none; }
+.cert-modal::backdrop { opacity: 0; transition: opacity .35s, overlay .35s allow-discrete, display .35s allow-discrete; }
+.cert-modal[open]::backdrop { opacity: 1; }
+@starting-style {
+  .cert-modal[open] { opacity: 0; transform: translateY(24px) scale(.96); }
+  .cert-modal[open]::backdrop { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cert-modal { transform: none !important; } }
