@@ -1,7 +1,7 @@
 import Atmosphere from "@/components/Atmosphere";
 import Navbar from "@/components/Navbar";
+import Certificates from "@/components/Certificates";
 import {
-  certificates,
   education,
   experiences,
   profile,
@@ -184,70 +184,7 @@ export default function Home() {
             </h2>
           </div>
 
-          <div className="certs">
-            {certificates.map((c) => {
-              const isPdf = Boolean(c.url && /\.pdf(?:$|[?#])/i.test(c.url));
-              const pdfSrc =
-                isPdf && c.url
-                  ? `${c.url.split("#")[0]}#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH`
-                  : "";
-
-              const cardContent = (
-                <>
-                  <div className="cert-art">
-                    {c.image ? (
-                      <img src={c.image} alt={c.title} />
-                    ) : pdfSrc ? (
-                      <iframe
-                        src={pdfSrc}
-                        title={c.title}
-                        tabIndex={-1}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <>
-                        <div className="seal">
-                          <span>{c.badge}</span>
-                        </div>
-                        <div className="lines" aria-hidden="true">
-                          <i />
-                          <i />
-                          <i />
-                        </div>
-                      </>
-                    )}
-                  </div>
-
-                  <div className="cert-body">
-                    <span className="cert-y">{c.year}</span>
-                    <h3 className="cert-t">{c.title}</h3>
-                    <span className="cert-i">{c.issuer}</span>
-                    {c.url && (
-                      <span className="cert-v">
-                        {isPdf ? "View certificate ↗" : "View credential ↗"}
-                      </span>
-                    )}
-                  </div>
-                </>
-              );
-
-              return c.url ? (
-                <a
-                  key={`${c.year}-${c.title}`}
-                  href={c.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="cert"
-                >
-                  {cardContent}
-                </a>
-              ) : (
-                <article key={`${c.year}-${c.title}`} className="cert">
-                  {cardContent}
-                </article>
-              );
-            })}
-          </div>
+          <Certificates />
         </section>
 
         <section id="contact" className="contact">

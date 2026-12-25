@@ -492,3 +492,16 @@ footer a:hover {
 .edu-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8fb3ff; margin-bottom: 18px; }
 .edu h3 { font-size: 22px; margin-bottom: 8px; }
 @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+/* Sertifikat berjalan + popup */
+.marquee { overflow: hidden; cursor: grab; touch-action: pan-y; user-select: none; padding: 10px 0; }
+.marquee:active { cursor: grabbing; }
+.marquee-track { display: flex; width: max-content; will-change: transform; }
+.marquee-item { width: min(320px, 78vw); margin-right: 22px; display: flex; }
+.marquee-item .cert { width: 100%; }
+.cert iframe { pointer-events: none; }
+.more { margin-top: 28px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cert-modal { margin: auto; width: min(1100px, 92vw); max-height: 88vh; overflow-y: auto; overscroll-behavior: contain; padding: 24px; color: #eef2fa; background: #070d1f; border: 1px solid var(--line); border-radius: 22px; }
+.cert-modal::backdrop { background: rgba(3,5,11,.75); backdrop-filter: blur(6px); }
+.cert-modal > .btn { padding: 8px 18px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+.cert-modal h3 { font-size: 28px; margin: 24px 0; }
