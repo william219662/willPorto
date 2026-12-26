@@ -105,15 +105,15 @@ export default function Home() {
             <aside className="edu">
               <p className="edu-label">Education</p>
               {education.map((e) => (
-  <div key={e.school} className="edu-item">
-    <div>
-      <h3>{e.school}</h3>
-      <p>{e.major}</p>
-      <p className="muted">{e.period}</p>
-    </div>
-    {e.logo && <img src={e.logo} alt={`Logo ${e.school}`} className="edu-logo" />}
-  </div>
-))}
+                <div key={e.school} className="edu-item">
+                  <div>
+                    <h3>{e.school}</h3>
+                    <p>{e.major}</p>
+                    <p className="muted">{e.period}</p>
+                  </div>
+                  {e.logo && <img src={e.logo} alt={`Logo ${e.school}`} className="edu-logo" />}
+                </div>
+              ))}
             </aside>
           </div>
         </section>

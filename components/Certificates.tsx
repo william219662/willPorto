@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -22,7 +23,9 @@ function Card({ c, link }: { c: Cert; link?: boolean }) {
             loading="lazy"
           />
         ) : (
-          <div className="seal"><span>{c.badge}</span></div>
+          <div className="seal">
+            <span>{c.badge}</span>
+          </div>
         )}
       </div>
       <div className="cert-body">
@@ -33,8 +36,11 @@ function Card({ c, link }: { c: Cert; link?: boolean }) {
       </div>
     </>
   );
+
   return link && c.url ? (
-    <a href={c.url} target="_blank" rel="noopener noreferrer" className="cert">{content}</a>
+    <a href={c.url} target="_blank" rel="noopener noreferrer" className="cert">
+      {content}
+    </a>
   ) : (
     <article className="cert">{content}</article>
   );
@@ -58,11 +64,13 @@ export default function Certificates() {
     const tick = (now: number) => {
       const dt = Math.min((now - last) / 1000, 0.05);
       last = now;
+
       if (!dragging) {
         // setelah dilempar, meluncur lalu kembali ke kecepatan awal
         velocity = base + (velocity - base) * Math.exp(-dt * 2.2);
         offset += velocity * dt;
       }
+
       const width = row.scrollWidth / 2;
       if (width) offset = ((offset % width) + width) % width;
       row.style.transform = `translate3d(${-offset}px, 0, 0)`;
@@ -76,6 +84,7 @@ export default function Certificates() {
       velocity = 0;
       box.setPointerCapture(e.pointerId);
     };
+
     const move = (e: PointerEvent) => {
       if (!dragging) return;
       const dx = e.clientX - x;
@@ -85,11 +94,13 @@ export default function Certificates() {
       offset -= dx;
       velocity = Math.max(-2500, Math.min(2500, -dx / dt));
     };
+
     const up = (e: PointerEvent) => {
       if (!dragging) return;
       dragging = false;
       if (e.timeStamp - moved > 80) velocity = 0;
     };
+
     const wheel = (e: WheelEvent) => {
       const dx = e.shiftKey ? e.deltaX || e.deltaY : e.deltaX;
       if (Math.abs(dx) <= (e.shiftKey ? 0 : Math.abs(e.deltaY))) return;
@@ -97,7 +108,10 @@ export default function Certificates() {
       offset += dx;
       velocity = Math.max(-2500, Math.min(2500, dx * 12));
     };
-    const boost = () => { velocity = 1200; };
+
+    const boost = () => {
+      velocity = 1200;
+    };
 
     box.addEventListener("pointerdown", down);
     box.addEventListener("pointermove", move);
@@ -134,8 +148,23 @@ export default function Certificates() {
         View all →
       </button>
 
-      <dialog ref={dialog} className="cert-modal" data-lenis-prevent aria-label="Daftar sertifikat">
-        <button type="button" className="btn" onClick={() => dialog.current?.close()}>← Kembali</button>
+      <dialog
+        ref={dialog}
+        className="cert-modal"
+        data-lenis-prevent
+        aria-label="Daftar sertifikat"
+        onClick={(e) => {
+          if (e.target !== e.currentTarget) return;
+          const box = e.currentTarget.getBoundingClientRect();
+          const outside =
+            e.clientX < box.left || e.clientX > box.right ||
+            e.clientY < box.top || e.clientY > box.bottom;
+          if (outside) e.currentTarget.close();
+        }}
+      >
+        <button type="button" className="btn" onClick={() => dialog.current?.close()}>
+          ← Kembali
+        </button>
         <h3>Semua sertifikat</h3>
         <div className="certs">
           {certificates.map((c) => <Card key={c.title} c={c} link />)}

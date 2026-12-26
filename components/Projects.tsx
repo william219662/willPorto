@@ -6,12 +6,16 @@ export default function Projects() {
       {projects.map((p) => (
         <article key={p.name} className="card project-card">
           <h3 className="project-title">
-  {p.logo && <img src={p.logo} alt="" className="project-logo" />}
-  {p.name}
-  {p.year && <span className="project-year">{p.year}</span>}
-</h3>
+            {p.logo && <img src={p.logo} alt="" className="project-logo" />}
+            {p.name}
+            {p.year && <span className="project-year">{p.year}</span>}
+          </h3>
           <div className="preview">
-            {p.image ? <img src={p.image} alt={`Tampilan ${p.name}`} /> : <strong>{p.name}</strong>}
+            {p.image ? (
+              <img src={p.image} alt={`Tampilan ${p.name}`} />
+            ) : (
+              <strong>{p.name}</strong>
+            )}
           </div>
           <p className="muted">{p.description}</p>
           {p.stack.length > 0 && <p>{p.stack.join(", ")}</p>}

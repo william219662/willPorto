@@ -75,6 +75,14 @@ export const certificates = [
     image: "",
     url: "certs/Sertifikat_WILLIAM_Fundamental of Assistant Web Developer - Nasional.pdf",
   },
+  {
+    year: "2025",
+    title: "Samsung Innovation Campus Batch 7: Stage 1",
+    issuer: "Samsung Electronics",
+    badge: "SIC",
+    image: "",
+    url: "certs/William.pdf",
+  },
 ];
 
 export const education = [
