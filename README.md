@@ -25,7 +25,6 @@ A modern and responsive portfolio with an immersive animated background, smooth 
 - **Library:** React.js
 - **Language:** TypeScript
 - **Styling:** CSS
-- **Icons:** Devicon
 
 ## Author
 
