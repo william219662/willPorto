@@ -28,11 +28,13 @@ export const skills: Record<string, string[]> = {
 export const projects = [
   {
     name: "FoundIt",
-    description: "Lost and found web application.",
+    logo: "/foundit_logo.png",
+    year: "2025",
+    description: "A web-based Lost and Found platform that helps users report, discover, and recover lost belongings.",
     stack: [] as string[],
     demo: "",
     repo: "https://github.com/aliakbaridrus/FOUNDIT", // isi link repo GitHub FoundIt
-    image: "FoundIt.png", // contoh: "/projects/foundit.png"
+    image: "projects/FoundIt.png", // contoh: "/projects/foundit.png"
   },
 ];
 
@@ -47,7 +49,7 @@ export const certificates = [
     issuer: "HackerRank",
     badge: "HR",
     image: "",
-    url: "/certs/frontend_developer_react certificate.pdf",
+    url: "certs/frontend_developer_react certificate.pdf",
   },
   {
     year: "2026",
@@ -55,15 +57,15 @@ export const certificates = [
     issuer: "Dicoding",
     badge: "DC",
     image: "",
-    url: "/certs/sertifikat_course_123_6090993_241226104213.pdf",
+    url: "certs/sertifikat_course_123_6090993_241226104213.pdf",
   },
   {
     year: "2025",
     title: "Panitia Code Unity",
     issuer: "Universitas Esa Unggul",
     badge: "CU",
-    image: "/certs/Panitia_William.png",
-    url: "/certs/Panitia_William.png",
+    image: "certs/Panitia_William.png",
+    url: "certs/Panitia_William.png",
   },
 ];
 
@@ -72,5 +74,6 @@ export const education = [
     school: "Universitas Esa Unggul",
     major: "Informatics Engineering",
     period: "2024 - Present",
+    logo: "/logo_esaunggul.webp",
   },
 ];

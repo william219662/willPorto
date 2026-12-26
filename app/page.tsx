@@ -1,3 +1,4 @@
+
 import Atmosphere from "@/components/Atmosphere";
 import Navbar from "@/components/Navbar";
 import Reveal from "@/components/Reveal";
@@ -26,7 +27,7 @@ const icons: Record<string, string> = {
   Supabase: "supabase-plain",
   Flutter: "flutter-plain",
   Figma: "figma-plain",
-  Canva: "canva-original",
+  Canva: "canva-plain",
   Git: "git-plain",
   GitHub: "github-original",
   "VS Code": "vscode-plain",
@@ -55,7 +56,11 @@ export default function Home() {
       <main>
         <section id="home" className="wrap hero">
           <div>
-            <p className="meta">Indonesia · GMT+7</p>
+            <p className="meta">
+              Indonesia · GMT+7
+              <br />
+              Bekasi, West Java, Indonesia
+            </p>
             <h1>{profile.name}</h1>
             <p className="role">{profile.role}</p>
             <p className="muted">{profile.intro}</p>
@@ -67,7 +72,9 @@ export default function Home() {
                 Get in touch
               </a>
             </div>
+            <a href="#about" className="scroll-cue">Scroll to explore</a>
           </div>
+
           {profile.photo && (
             <div className="portrait-wrap">
               <div className="portrait">
@@ -98,12 +105,15 @@ export default function Home() {
             <aside className="edu">
               <p className="edu-label">Education</p>
               {education.map((e) => (
-                <div key={e.school}>
-                  <h3>{e.school}</h3>
-                  <p>{e.major}</p>
-                  <p className="muted">{e.period}</p>
-                </div>
-              ))}
+  <div key={e.school} className="edu-item">
+    <div>
+      <h3>{e.school}</h3>
+      <p>{e.major}</p>
+      <p className="muted">{e.period}</p>
+    </div>
+    {e.logo && <img src={e.logo} alt={`Logo ${e.school}`} className="edu-logo" />}
+  </div>
+))}
             </aside>
           </div>
         </section>
@@ -115,11 +125,7 @@ export default function Home() {
               list.map((name) => (
                 <div key={`${group}-${name}`} className="skill">
                   {customIcons[name] ? (
-                    <img
-                      src={customIcons[name]}
-                      alt={name}
-                      className="skill-img"
-                    />
+                    <img src={customIcons[name]} alt={name} className="skill-img" />
                   ) : (
                     <i
                       className={
@@ -161,7 +167,6 @@ export default function Home() {
               Continuous <span className="muted">learning.</span>
             </h2>
           </div>
-
           <Certificates />
         </section>
 
@@ -169,21 +174,21 @@ export default function Home() {
           <div className="contact-glow" aria-hidden="true" />
           <div className="wrap">
             <span className="eyebrow">Contact</span>
-           <h2 className="big">
-  Reach out
-  <br />
-  if <span className="thin">it</span>{" "}
-  <span className="glow-text">clicks.</span>
-</h2>
+            <h2 className="big">
+              Reach out
+              <br />
+              if <span className="thin">it</span>{" "}
+              <span className="glow-text">clicks.</span>
+            </h2>
             <div className="contact-row">
               <a
-  className="mail"
-  href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
-  target="_blank"
-  rel="noopener noreferrer"
->
-  {email}
-</a>
+                className="mail"
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${email}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {email}
+              </a>
               <div className="socials">
                 {profile.instagram && (
                   <a href={profile.instagram} target="_blank" rel="noopener noreferrer">

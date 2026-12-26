@@ -436,7 +436,6 @@ footer a:hover {
 .vignette { position: absolute; inset: 0; background: radial-gradient(ellipse 120% 90% at 50% 50%, transparent 55%, rgba(3,5,11,.85) 100%); }
 
 @media (max-width: 1020px) {
-  .nav-links { display: none; }
   .certs { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 800px) {
@@ -485,6 +484,8 @@ footer a:hover {
 .edu:hover { border-color: var(--blue); }
 .edu-label { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8fb3ff; margin-bottom: 18px; }
 .edu h3 { font-size: 22px; margin-bottom: 8px; }
+.edu-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.edu-logo { width: 140px; height: 140px; object-fit: contain; flex-shrink: 0; margin: 0 auto; translate: 0 -24px; padding: 10px; border: 2px solid var(--blue); border-radius: 14px; background: #fff; }
 @media (max-width: 800px) { .about-grid { grid-template-columns: 1fr; gap: 32px; } }
 
 /* Sertifikat berjalan + popup */
@@ -520,3 +521,65 @@ footer a:hover {
   .cert-modal[open]::backdrop { opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .cert-modal { transform: none !important; } }
+
+/* Scroll to explore */
+.scroll-cue { display: flex; width: fit-content; margin-top: 32px; align-items: center; gap: 12px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #4b5569; }
+.scroll-cue::after { content: ""; width: 1px; height: 38px; background: linear-gradient(var(--blue), transparent); animation: cue 2.4s infinite; }
+@keyframes cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+@media (max-width: 800px) { .scroll-cue { display: none; } }
+@media (prefers-reduced-motion: reduce) { .scroll-cue::after { animation: none; } }
+
+/* Menu HP */
+.menu-btn { display: none; background: transparent; border: 0; color: inherit; font-size: 22px; cursor: pointer; padding: 6px; }
+@media (max-width: 1020px) { .nav-links { gap: 18px; } }
+@media (max-width: 760px) {
+  .menu-btn { display: block; }
+  .nav-links { display: none; }
+  .nav-cta { margin-left: auto; margin-right: 12px; }
+  .nav-links.open { display: flex; flex-direction: column; gap: 4px; position: absolute; top: 76px; left: 0; right: 0; padding: 12px 5vw 20px; background: rgba(3,5,11,.96); border-bottom: 1px solid var(--line); }
+  .nav-links.open a { padding: 10px 0; font-size: 16px; }
+}
+
+/* Project: kotak lebih besar, judul di atas */
+.project-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 400px)); }
+.project-card { padding: 22px; }
+.project-card h3 { font-size: 22px; margin-bottom: 14px; }
+.project-card .preview img { object-position: top; }
+
+/* Logo dan tahun project */
+.project-title { display: flex; align-items: center; gap: 10px; }
+.project-logo { width: 32px; height: 32px; object-fit: contain; border-radius: 8px; }
+.project-year { margin-left: auto; font-size: 12px; font-weight: 400; letter-spacing: .08em; color: var(--muted); }
+
+/* Faint glow saat hover */
+@media (hover: hover) {
+  .btn:hover, .nav-cta:hover, .card:hover, .edu:hover, .edu-logo:hover, .cert:hover, .portrait:hover, .project-card .preview:hover, .project-logo:hover { box-shadow: 0 0 16px rgba(61,123,255,.35); }
+  .skill:hover { box-shadow: inset 0 0 22px rgba(61,123,255,.25); }
+  .logo:hover, .nav-links a:hover, .socials a:hover, .mail:hover, .scroll-cue:hover, .menu-btn:hover, .timeline:hover h3, h1:hover, h2:hover, footer a:hover { text-shadow: 0 0 12px rgba(61,123,255,.7); }
+  .skill:hover i { filter: drop-shadow(0 0 8px rgba(61,123,255,.6)); }
+  .skill:hover .skill-img {
+  filter: brightness(0) invert(0.58) sepia(1) saturate(2) hue-rotate(180deg) brightness(1) drop-shadow(0 0 8px rgba(61,123,255,.6));
+}
+}
+
+/* Sheen: faint flash lewat pas kartu project di sentuh*/
+.project-card { position: relative; overflow: hidden; }
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  background: linear-gradient(115deg, transparent 40%, rgba(143,179,255,.14) 50%, transparent 60%);
+  transform: translateX(-70%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.project-card:hover::after {
+  animation: sheen 1.2s cubic-bezier(.2,.7,.2,1) forwards;
+}
+
+@keyframes sheen {
+  from { transform: translateX(-70%); }
+  to { transform: translateX(70%); }
+}

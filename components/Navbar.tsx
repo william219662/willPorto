@@ -12,6 +12,7 @@ const navLinks = [
 
 export default function Navbar({ name }: { name: string }) {
   const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -21,24 +22,34 @@ export default function Navbar({ name }: { name: string }) {
   }, []);
 
   return (
-    <header id="top" className={scrolled ? "scrolled" : undefined}>
+    <header id="top" className={scrolled || open ? "scrolled" : undefined}>
       <nav className="wrap nav">
         <a href="#home" className="logo">
           <i aria-hidden="true" />
           {name}
         </a>
 
-        <div className="nav-links">
+        <div className={open ? "nav-links open" : "nav-links"}>
           {navLinks.map((item) => (
-            <a key={item.label} href={item.href}>
+            <a key={item.label} href={item.href} onClick={() => setOpen(false)}>
               {item.label}
             </a>
           ))}
         </div>
 
-        <a href="#contact" className="nav-cta">
+        <a href="#contact" className="nav-cta" onClick={() => setOpen(false)}>
           Contact me
         </a>
+
+        <button
+          type="button"
+          className="menu-btn"
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+        >
+          {open ? "✕" : "☰"}
+        </button>
       </nav>
     </header>
   );
