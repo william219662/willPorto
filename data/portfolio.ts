@@ -67,6 +67,14 @@ export const certificates = [
     image: "certs/Panitia_William.png",
     url: "certs/Panitia_William.png",
   },
+  {
+    year: "2026",
+    title: "Fundamental of Assistant Web Developer - Nasional",
+    issuer: "Digital Talent Scholarship",
+    badge: "DTS",
+    image: "",
+    url: "certs/Sertifikat_WILLIAM_Fundamental of Assistant Web Developer - Nasional.pdf",
+  },
 ];
 
 export const education = [
