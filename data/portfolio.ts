@@ -12,7 +12,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/william-will-13028543a",
   instagram: "https://www.instagram.com/will_1_am_/",
   cvUrl: "/William CV.pdf",
-  photo: "/profil.jpeg",
+  photo: "/profil.jpg",
 };
 
 export const skills: Record<string, string[]> = {
@@ -35,6 +35,16 @@ export const projects = [
     demo: "",
     repo: "https://github.com/aliakbaridrus/FOUNDIT", // isi link repo GitHub FoundIt
     image: "projects/FoundIt.png", // contoh: "/projects/foundit.png"
+  },
+    {
+    name: "CampusPulse",
+    logo: "/campuspulse_logo.png",
+    year: "2026",
+    description: "A Flutter-based academic mobile app for managing attendance, class schedules, and academic activities for students, lecturers, and admins.",
+    stack: [] as string[],
+    demo: "",
+    repo: "https://github.com/Satria-IDN/App-Kampus_Pemograman-Mobile", // isi link repo GitHub FoundIt
+    image: "projects/CampusPulse.png", // contoh: "/projects/foundit.png"
   },
 ];
 
