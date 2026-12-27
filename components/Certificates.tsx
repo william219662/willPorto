@@ -2,6 +2,7 @@
 
 import { certificates } from "@/data/portfolio";
 import { Marquee, ViewAll } from "./Marquee";
+import PdfPreview from "./PdfPreview";
 
 type Cert = (typeof certificates)[number];
 
@@ -13,12 +14,7 @@ function Card({ c, clone }: { c: Cert; clone?: boolean }) {
         {c.image ? (
           <img src={c.image} alt={c.title} draggable={false} />
         ) : isPdf ? (
-          <iframe
-            src={`${c.url}#page=1&toolbar=0&navpanes=0&scrollbar=0&view=FitH`}
-            title={c.title}
-            tabIndex={-1}
-            loading="lazy"
-          />
+          <PdfPreview url={c.url} title={c.title} />
         ) : (
           <div className="seal">
             <span>{c.badge}</span>

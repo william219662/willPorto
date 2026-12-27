@@ -33,8 +33,8 @@ export const projects = [
     description: "A web-based Lost and Found platform that helps users report, discover, and recover lost belongings.",
     stack: [] as string[],
     demo: "",
-    repo: "https://github.com/aliakbaridrus/FOUNDIT", // isi link repo GitHub FoundIt
-    image: "projects/FoundIt.png", // contoh: "/projects/foundit.png"
+    repo: "https://github.com/aliakbaridrus/FOUNDIT",
+    image: "projects/FoundIt.png",
   },
     {
     name: "CampusPulse",
@@ -43,8 +43,8 @@ export const projects = [
     description: "A Flutter-based academic mobile app for managing attendance, class schedules, and academic activities for students, lecturers, and admins.",
     stack: [] as string[],
     demo: "",
-    repo: "https://github.com/Satria-IDN/App-Kampus_Pemograman-Mobile", // isi link repo GitHub FoundIt
-    image: "projects/CampusPulse.png", // contoh: "/projects/foundit.png"
+    repo: "https://github.com/Satria-IDN/App-Kampus_Pemograman-Mobile",
+    image: "projects/CampusPulse.png",
   },
 ];
 

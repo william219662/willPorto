@@ -18,6 +18,7 @@ export default function Atmosphere() {
     let parts: { x: number; y: number; vx: number; vy: number; r: number; z: number }[] = [];
 
     const resize = () => {
+      if (canvas.clientWidth === W) return; // abaikan perubahan tinggi aja
       W = canvas.clientWidth;
       H = canvas.clientHeight;
       canvas.width = W * dpr;
@@ -81,7 +82,10 @@ export default function Atmosphere() {
       ty = e.clientY;
       root.style.setProperty("--px", `${((tx / innerWidth - 0.5) * 40).toFixed(2)}px`);
     };
-    const scroll = () => root.style.setProperty("--sy", String(scrollY));
+  const desktop = matchMedia("(pointer: fine)").matches;
+const scroll = () => {
+  if (desktop) root.style.setProperty("--sy", String(scrollY));
+};
 
     resize();
     draw();
