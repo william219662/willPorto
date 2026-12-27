@@ -46,7 +46,7 @@ export default function Projects() {
   return (
     <div>
       <Marquee count={projects.length} render={(i, clone) => <Card p={projects[i]} clone={clone} />} />
-      <ViewAll title="Semua project">
+      <ViewAll title="All Projects">
         <div className="project-grid">
           {projects.map((p) => <Card key={p.name} p={p} />)}
         </div>

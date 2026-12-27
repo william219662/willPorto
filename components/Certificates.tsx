@@ -47,7 +47,7 @@ export default function Certificates() {
   return (
     <div>
       <Marquee count={certificates.length} render={(i, clone) => <Card c={certificates[i]} clone={clone} />} />
-      <ViewAll title="Semua sertifikat">
+      <ViewAll title="All Certificates">
         <div className="certs">
           {certificates.map((c) => <Card key={c.title} c={c} />)}
         </div>

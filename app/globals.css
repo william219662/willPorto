@@ -553,7 +553,7 @@ footer a:hover {
 
 /* Faint glow saat hover */
 @media (hover: hover) {
-  .btn:hover, .nav-cta:hover, .card:hover, .edu:hover, .edu-logo:hover, .cert:hover, .project-card .preview:hover, .project-logo:hover { box-shadow: 0 0 16px rgba(61,123,255,.35); }
+  .btn:hover, .nav-cta:hover, .card:hover, .edu:hover, .edu-logo:hover, .cert:hover, .project-card .preview:hover { box-shadow: 0 0 16px rgba(61,123,255,.35); }
   .skill:hover { box-shadow: inset 0 0 22px rgba(61,123,255,.25); }
   .logo:hover, .nav-links a:hover, .socials a:hover, .mail:hover, .scroll-cue:hover, .menu-btn:hover, .timeline:hover h3, footer a:hover { text-shadow: 0 0 12px rgba(61,123,255,.7); }
   .skill:hover i { filter: drop-shadow(0 0 8px rgba(61,123,255,.6)); }
